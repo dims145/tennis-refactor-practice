@@ -55,12 +55,11 @@ public class TennisGame1 implements TennisGame {
     }
 
     private StringBuilder getDeuceResult() {
-        StringBuilder score;
         int minusResult = m_score1 - m_score2;
-        if (minusResult == 1) score = new StringBuilder("Advantage player1");
-        else if (minusResult == -1) score = new StringBuilder("Advantage player2");
-        else if (minusResult >= 2) score = new StringBuilder("Win for player1");
-        else score = new StringBuilder("Win for player2");
-        return score;
+
+        if (minusResult == 1) return new StringBuilder("Advantage player1");
+        else if (minusResult == -1) return new StringBuilder("Advantage player2");
+        else if (minusResult >= 2) return new StringBuilder("Win for player1");
+        else return new StringBuilder("Win for player2");
     }
 }
