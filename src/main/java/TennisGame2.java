@@ -18,8 +18,6 @@ public class TennisGame2 implements TennisGame {
     }
 
     public String getScore() {
-        String score = "";
-
         if (P1point == P2point) {
             return getTieScoreName();
         }
@@ -50,15 +48,11 @@ public class TennisGame2 implements TennisGame {
             return "Win for player2";
         }
 
-        if (P1point > P2point && P2point >= 3) {
-            score = "Advantage player1";
+        if (P1point > P2point) {
+            return "Advantage player1";
+        } else {
+            return "Advantage player2";
         }
-
-        if (P2point > P1point && P1point >= 3) {
-            score = "Advantage player2";
-        }
-
-        return score;
     }
 
     private String getTieScoreName() {
