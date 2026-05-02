@@ -19,7 +19,6 @@ public class TennisGame4 implements TennisGame {
     public String getScore() {
         DefaultResult defaultResult = new DefaultResult(this);
         AdvantageReceiver advantageReceiver = new AdvantageReceiver(this, defaultResult);
-        AdvantageServer advantageServer = new AdvantageServer(this, advantageReceiver);
 
         TennisResult result;
         if (isDeuce()) {
@@ -31,7 +30,11 @@ public class TennisGame4 implements TennisGame {
                 if (receiverHasWon()) {
                     result = new TennisResult("Win for " + receiver, "");
                 } else {
-                    result = advantageServer.getResult();
+                    if (serverHasAdvantage()) {
+                        result = new TennisResult("Advantage " + server, "");
+                    } else {
+                        result = advantageReceiver.getResult();
+                    }
                 }
             }
         }
@@ -78,22 +81,6 @@ class TennisResult {
 
 interface ResultProvider {
     TennisResult getResult();
-}
-
-class AdvantageServer implements ResultProvider {
-    private final TennisGame4 game;
-    private final ResultProvider nextResult;
-
-    public AdvantageServer(TennisGame4 game, ResultProvider nextResult) {
-        this.game = game;
-        this.nextResult = nextResult;
-    }
-
-    @Override
-    public TennisResult getResult() {
-        if (game.serverHasAdvantage()) return new TennisResult("Advantage " + game.server, "");
-        return this.nextResult.getResult();
-    }
 }
 
 class AdvantageReceiver implements ResultProvider {
