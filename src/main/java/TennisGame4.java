@@ -17,18 +17,13 @@ public class TennisGame4 implements TennisGame {
 
     @Override
     public String getScore() {
-        TennisResult result =
-                new Deuce(
-                                this,
-                                new GameServer(
-                                        this,
-                                        new GameReceiver(
-                                                this,
-                                                new AdvantageServer(
-                                                        this,
-                                                        new AdvantageReceiver(
-                                                                this, new DefaultResult(this))))))
-                        .getResult();
+        DefaultResult defaultResult = new DefaultResult(this);
+        AdvantageReceiver advantageReceiver = new AdvantageReceiver(this, defaultResult);
+        AdvantageServer advantageServer = new AdvantageServer(this, advantageReceiver);
+        GameReceiver gameReceiver = new GameReceiver(this, advantageServer);
+        GameServer gameServer = new GameServer(this, gameReceiver);
+        TennisResult result = new Deuce(this, gameServer).getResult();
+
         return result.format();
     }
 
