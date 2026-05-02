@@ -17,6 +17,7 @@ public class TennisGame1 implements TennisGame {
     public String getScore() {
         StringBuilder score = new StringBuilder();
         int tempScore;
+
         if (m_score1 == m_score2) {
             score = new StringBuilder(switch (m_score1) {
                 case 0 -> "Love-All";
@@ -25,11 +26,7 @@ public class TennisGame1 implements TennisGame {
                 default -> "Deuce";
             });
         } else if (m_score1 >= 4 || m_score2 >= 4) {
-            int minusResult = m_score1 - m_score2;
-            if (minusResult == 1) score = new StringBuilder("Advantage player1");
-            else if (minusResult == -1) score = new StringBuilder("Advantage player2");
-            else if (minusResult >= 2) score = new StringBuilder("Win for player1");
-            else score = new StringBuilder("Win for player2");
+            score = getDeuceResult();
         } else {
             for (int i = 1; i < 3; i++) {
                 if (i == 1) tempScore = m_score1;
@@ -53,6 +50,17 @@ public class TennisGame1 implements TennisGame {
                 }
             }
         }
+
         return score.toString();
+    }
+
+    private StringBuilder getDeuceResult() {
+        StringBuilder score;
+        int minusResult = m_score1 - m_score2;
+        if (minusResult == 1) score = new StringBuilder("Advantage player1");
+        else if (minusResult == -1) score = new StringBuilder("Advantage player2");
+        else if (minusResult >= 2) score = new StringBuilder("Win for player1");
+        else score = new StringBuilder("Win for player2");
+        return score;
     }
 }
