@@ -11,17 +11,18 @@ public class TennisGame3 implements TennisGame {
     }
 
     public String getScore() {
-        String s;
         if (player1Score < 4 && player2Score < 4 && !(player1Score + player2Score == 6)) {
-            String[] p = new String[] {"Love", "Fifteen", "Thirty", "Forty"};
+            String[] scoreName = new String[] {"Love", "Fifteen", "Thirty", "Forty"};
 
-            s = p[player1Score];
-            return (player1Score == player2Score) ? s + "-All" : s + "-" + p[player2Score];
+            String score = scoreName[player1Score];
+            return (player1Score == player2Score)
+                    ? score + "-All"
+                    : score + "-" + scoreName[player2Score];
         } else {
             if (player1Score == player2Score) return "Deuce";
 
-            s = player1Score > player2Score ? player1Name : player2Name;
-            return isDeuceContinue() ? "Advantage " + s : "Win for " + s;
+            String winningPlayer = player1Score > player2Score ? player1Name : player2Name;
+            return isDeuceContinue() ? "Advantage " + winningPlayer : "Win for " + winningPlayer;
         }
     }
 
