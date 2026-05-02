@@ -23,24 +23,16 @@ public class TennisGame4 implements TennisGame {
 
         if (isDeuce()) {
             result = new TennisResult("Deuce", "");
+        } else if (serverHasWon()) {
+            result = new TennisResult("Win for " + server, "");
+        } else if (receiverHasWon()) {
+            result = new TennisResult("Win for " + receiver, "");
+        } else if (serverHasAdvantage()) {
+            result = new TennisResult("Advantage " + server, "");
+        } else if (receiverHasAdvantage()) {
+            result = new TennisResult("Advantage " + receiver, "");
         } else {
-            if (serverHasWon()) {
-                result = new TennisResult("Win for " + server, "");
-            } else {
-                if (receiverHasWon()) {
-                    result = new TennisResult("Win for " + receiver, "");
-                } else {
-                    if (serverHasAdvantage()) {
-                        result = new TennisResult("Advantage " + server, "");
-                    } else {
-                        if (receiverHasAdvantage()) {
-                            result = new TennisResult("Advantage " + receiver, "");
-                        } else {
-                            result = new TennisResult(scores[serverScore], scores[receiverScore]);
-                        }
-                    }
-                }
-            }
+            result = new TennisResult(scores[serverScore], scores[receiverScore]);
         }
 
         return result.format();
