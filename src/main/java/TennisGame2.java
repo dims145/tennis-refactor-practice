@@ -12,6 +12,11 @@ public class TennisGame2 implements TennisGame {
         this.player2Name = player2Name;
     }
 
+    public void wonPoint(String player) {
+        if ("player1".equals(player)) P1point++;
+        else P2point++;
+    }
+
     public String getScore() {
         String score = "";
         if (P1point == P2point && P1point < 4) {
@@ -69,18 +74,5 @@ public class TennisGame2 implements TennisGame {
             score = "Win for player2";
         }
         return score;
-    }
-
-    public void P1Score() {
-        P1point++;
-    }
-
-    public void P2Score() {
-        P2point++;
-    }
-
-    public void wonPoint(String player) {
-        if (player == "player1") P1Score();
-        else P2Score();
     }
 }
