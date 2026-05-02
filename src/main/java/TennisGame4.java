@@ -19,23 +19,23 @@ public class TennisGame4 implements TennisGame {
 
     @Override
     public String getScore() {
-        TennisResult result;
+        String result;
 
         if (isDeuce()) {
-            result = new TennisResult("Deuce", "");
+            result = getResult("Deuce", "");
         } else if (serverHasWon()) {
-            result = new TennisResult("Win for " + server, "");
+            result = getResult("Win for " + server, "");
         } else if (receiverHasWon()) {
-            result = new TennisResult("Win for " + receiver, "");
+            result = getResult("Win for " + receiver, "");
         } else if (serverHasAdvantage()) {
-            result = new TennisResult("Advantage " + server, "");
+            result = getResult("Advantage " + server, "");
         } else if (receiverHasAdvantage()) {
-            result = new TennisResult("Advantage " + receiver, "");
+            result = getResult("Advantage " + receiver, "");
         } else {
-            result = new TennisResult(scores[serverScore], scores[receiverScore]);
+            result = getResult(scores[serverScore], scores[receiverScore]);
         }
 
-        return result.format();
+        return result;
     }
 
     boolean receiverHasAdvantage() {
@@ -57,20 +57,10 @@ public class TennisGame4 implements TennisGame {
     boolean isDeuce() {
         return serverScore >= 3 && receiverScore >= 3 && (serverScore == receiverScore);
     }
-}
 
-class TennisResult {
-    String serverScore;
-    String receiverScore;
-
-    TennisResult(String serverScore, String receiverScore) {
-        this.serverScore = serverScore;
-        this.receiverScore = receiverScore;
-    }
-
-    String format() {
-        if ("".equals(this.receiverScore)) return this.serverScore;
-        if (serverScore.equals(receiverScore)) return serverScore + "-All";
-        return this.serverScore + "-" + this.receiverScore;
+    String getResult(String serverScoreName, String receiverScoreName) {
+        if ("".equals(receiverScoreName)) return serverScoreName;
+        if (serverScoreName.equals(receiverScoreName)) return serverScoreName + "-All";
+        return serverScoreName + "-" + receiverScoreName;
     }
 }
