@@ -19,13 +19,10 @@ public class TennisGame2 implements TennisGame {
 
     public String getScore() {
         String score = "";
-        if (P1point == P2point && P1point < 4) {
-            if (P1point == 0) score = "Love";
-            if (P1point == 1) score = "Fifteen";
-            if (P1point == 2) score = "Thirty";
-            score += "-All";
+
+        if (P1point == P2point) {
+            return getTieScoreName();
         }
-        if (P1point == P2point && P1point >= 3) score = "Deuce";
 
         if (P1point > 0 && P2point == 0) {
             if (P1point == 1) P1res = "Fifteen";
@@ -74,5 +71,12 @@ public class TennisGame2 implements TennisGame {
             score = "Win for player2";
         }
         return score;
+    }
+
+    private String getTieScoreName() {
+        if (P1point == 0) return "Love-All";
+        if (P1point == 1) return "Fifteen-All";
+        if (P1point == 2) return "Thirty-All";
+        return "Deuce";
     }
 }
