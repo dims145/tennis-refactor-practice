@@ -1,5 +1,4 @@
 public class TennisGame4 implements TennisGame {
-
     int serverScore;
     int receiverScore;
     String server;
@@ -10,22 +9,26 @@ public class TennisGame4 implements TennisGame {
         this.receiver = player2;
     }
 
-    @java.lang.Override
+    @Override
     public void wonPoint(String playerName) {
-        if (server.equals(playerName))
-            this.serverScore += 1;
-        else
-            this.receiverScore += 1;
+        if (server.equals(playerName)) this.serverScore += 1;
+        else this.receiverScore += 1;
     }
 
-    @java.lang.Override
+    @Override
     public String getScore() {
-        TennisResult result = new Deuce(
-                this, new GameServer(
-                        this, new GameReceiver(
-                                this, new AdvantageServer(
-                                        this, new AdvantageReceiver(
-                                                this, new DefaultResult(this)))))).getResult();
+        TennisResult result =
+                new Deuce(
+                                this,
+                                new GameServer(
+                                        this,
+                                        new GameReceiver(
+                                                this,
+                                                new AdvantageServer(
+                                                        this,
+                                                        new AdvantageReceiver(
+                                                                this, new DefaultResult(this))))))
+                        .getResult();
         return result.format();
     }
 
@@ -60,10 +63,8 @@ class TennisResult {
     }
 
     String format() {
-        if ("".equals(this.receiverScore))
-            return this.serverScore;
-        if (serverScore.equals(receiverScore))
-            return serverScore + "-All";
+        if ("".equals(this.receiverScore)) return this.serverScore;
+        if (serverScore.equals(receiverScore)) return serverScore + "-All";
         return this.serverScore + "-" + this.receiverScore;
     }
 }
@@ -83,8 +84,7 @@ class Deuce implements ResultProvider {
 
     @Override
     public TennisResult getResult() {
-        if (game.isDeuce())
-            return new TennisResult("Deuce", "");
+        if (game.isDeuce()) return new TennisResult("Deuce", "");
         return this.nextResult.getResult();
     }
 }
@@ -100,8 +100,7 @@ class GameServer implements ResultProvider {
 
     @Override
     public TennisResult getResult() {
-        if (game.serverHasWon())
-            return new TennisResult("Win for " + game.server, "");
+        if (game.serverHasWon()) return new TennisResult("Win for " + game.server, "");
         return this.nextResult.getResult();
     }
 }
@@ -117,8 +116,7 @@ class GameReceiver implements ResultProvider {
 
     @Override
     public TennisResult getResult() {
-        if (game.receiverHasWon())
-            return new TennisResult("Win for " + game.receiver, "");
+        if (game.receiverHasWon()) return new TennisResult("Win for " + game.receiver, "");
         return this.nextResult.getResult();
     }
 }
@@ -134,8 +132,7 @@ class AdvantageServer implements ResultProvider {
 
     @Override
     public TennisResult getResult() {
-        if (game.serverHasAdvantage())
-            return new TennisResult("Advantage " + game.server, "");
+        if (game.serverHasAdvantage()) return new TennisResult("Advantage " + game.server, "");
         return this.nextResult.getResult();
     }
 }
@@ -152,8 +149,7 @@ class AdvantageReceiver implements ResultProvider {
 
     @Override
     public TennisResult getResult() {
-        if (game.receiverHasAdvantage())
-            return new TennisResult("Advantage " + game.receiver, "");
+        if (game.receiverHasAdvantage()) return new TennisResult("Advantage " + game.receiver, "");
         return this.nextResult.getResult();
     }
 }
