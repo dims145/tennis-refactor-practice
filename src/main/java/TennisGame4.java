@@ -4,6 +4,8 @@ public class TennisGame4 implements TennisGame {
     String server;
     String receiver;
 
+    private static final String[] scores = {"Love", "Fifteen", "Thirty", "Forty"};
+
     public TennisGame4(String player1, String player2) {
         this.server = player1;
         this.receiver = player2;
@@ -17,9 +19,8 @@ public class TennisGame4 implements TennisGame {
 
     @Override
     public String getScore() {
-        DefaultResult defaultResult = new DefaultResult(this);
-
         TennisResult result;
+
         if (isDeuce()) {
             result = new TennisResult("Deuce", "");
         } else {
@@ -35,7 +36,7 @@ public class TennisGame4 implements TennisGame {
                         if (receiverHasAdvantage()) {
                             result = new TennisResult("Advantage " + receiver, "");
                         } else {
-                            result = defaultResult.getResult();
+                            result = new TennisResult(scores[serverScore], scores[receiverScore]);
                         }
                     }
                 }
@@ -79,25 +80,5 @@ class TennisResult {
         if ("".equals(this.receiverScore)) return this.serverScore;
         if (serverScore.equals(receiverScore)) return serverScore + "-All";
         return this.serverScore + "-" + this.receiverScore;
-    }
-}
-
-interface ResultProvider {
-    TennisResult getResult();
-}
-
-class DefaultResult implements ResultProvider {
-
-    private static final String[] scores = {"Love", "Fifteen", "Thirty", "Forty"};
-
-    private final TennisGame4 game;
-
-    public DefaultResult(TennisGame4 game) {
-        this.game = game;
-    }
-
-    @Override
-    public TennisResult getResult() {
-        return new TennisResult(scores[game.serverScore], scores[game.receiverScore]);
     }
 }
